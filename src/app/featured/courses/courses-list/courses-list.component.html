@@ -1,0 +1,122 @@
+<div class="courses-container">
+  <div class="header">
+    <h2>Listado de Cursos</h2>
+    <div class="header-actions">
+      <!-- Campo de búsqueda -->
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Buscar curso</mat-label>
+        <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Nombre o descripción...">
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+
+      <!-- Botón de crear solo visible para administradores -->
+      <button
+        mat-raised-button
+        color="primary"
+        (click)="createCourse()"
+        *ngIf="isAdmin()"
+      >
+        <mat-icon>add</mat-icon>
+        Nuevo Curso
+      </button>
+    </div>
+  </div>
+
+  <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8">
+
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> ID </th>
+      <td mat-cell *matCellDef="let course"> {{course.id}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Nombre </th>
+      <td mat-cell *matCellDef="let course"> {{course.name}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="description">
+      <th mat-header-cell *matHeaderCellDef> Descripción </th>
+      <td mat-cell *matCellDef="let course" class="description-cell"> {{course.description}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="beginDate">
+      <th mat-header-cell *matHeaderCellDef> Fecha Inicio </th>
+      <td mat-cell *matCellDef="let course"> {{course.beginDate | date:'dd/MM/yyyy'}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="endDate">
+      <th mat-header-cell *matHeaderCellDef> Fecha Fin </th>
+      <td mat-cell *matCellDef="let course"> {{course.endDate | date:'dd/MM/yyyy'}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef> Estado </th>
+      <td mat-cell *matCellDef="let course">
+        <span class="status-badge" [ngClass]="'status-' + course.status.toLowerCase()">
+          {{course.status}}
+        </span>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="students">
+      <th mat-header-cell *matHeaderCellDef> Estudiantes Inscritos </th>
+      <td mat-cell *matCellDef="let course">
+        <span class="student-badge" *ngIf="course.studentCount && course.studentCount > 0">
+          {{ course.studentCount }}
+        </span>
+        <span class="students-text" [matTooltip]="course.enrolledStudents || ''">
+          {{ course.enrolledStudents }}
+        </span>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef> Acciones </th>
+      <td mat-cell *matCellDef="let course">
+        <!-- Botón de ver detalle visible para todos -->
+        <button
+          mat-icon-button
+          color="accent"
+          (click)="viewCourse(course)"
+          aria-label="Ver detalle del curso"
+          matTooltip="Ver detalle"
+        >
+          <mat-icon>visibility</mat-icon>
+        </button>
+        <!-- Botones de editar y eliminar solo visibles para administradores -->
+        <button
+          mat-icon-button
+          color="primary"
+          (click)="editCourse(course)"
+          aria-label="Editar curso"
+          *ngIf="isAdmin()"
+          matTooltip="Editar curso"
+        >
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button
+          mat-icon-button
+          color="warn"
+          (click)="deleteCourse(course.id)"
+          aria-label="Eliminar curso"
+          *ngIf="isAdmin()"
+          matTooltip="Eliminar curso"
+        >
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+  </table>
+
+  <!-- Paginador -->
+  <mat-paginator
+    [pageSizeOptions]="[5, 10, 25, 50]"
+    [pageSize]="10"
+    showFirstLastButtons
+    aria-label="Seleccionar página de cursos">
+  </mat-paginator>
+</div>

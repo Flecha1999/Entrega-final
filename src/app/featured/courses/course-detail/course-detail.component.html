@@ -1,0 +1,133 @@
+<div class="detail-container" *ngIf="!loading && course">
+  <!-- Header con acciones -->
+  <div class="detail-header">
+    <button mat-icon-button (click)="goBack()" class="back-button">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h2>Detalle del Curso</h2>
+    <div class="header-actions">
+      <button mat-raised-button color="primary" (click)="editCourse()">
+        <mat-icon>edit</mat-icon>
+        Editar
+      </button>
+    </div>
+  </div>
+
+  <!-- Información del curso -->
+  <mat-card class="course-info-card">
+    <mat-card-header>
+      <mat-icon mat-card-avatar class="course-avatar">book</mat-icon>
+      <mat-card-title>{{ course.name }}</mat-card-title>
+      <mat-card-subtitle>
+        <span class="status-badge" [ngClass]="getStatusClass()">
+          {{ course.status }}
+        </span>
+      </mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="info-grid">
+        <div class="info-item full-width">
+          <mat-icon>description</mat-icon>
+          <div class="info-content">
+            <span class="info-label">Descripción</span>
+            <span class="info-value">{{ course.description }}</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <mat-icon>event</mat-icon>
+          <div class="info-content">
+            <span class="info-label">Fecha de Inicio</span>
+            <span class="info-value">{{ course.beginDate | date: 'dd/MM/yyyy' }}</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <mat-icon>event</mat-icon>
+          <div class="info-content">
+            <span class="info-label">Fecha de Fin</span>
+            <span class="info-value">{{ course.endDate | date: 'dd/MM/yyyy' }}</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <mat-icon>people</mat-icon>
+          <div class="info-content">
+            <span class="info-label">Estudiantes Inscritos</span>
+            <span class="info-value">{{ enrolledStudents.length }}</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <mat-icon>tag</mat-icon>
+          <div class="info-content">
+            <span class="info-label">ID del Curso</span>
+            <span class="info-value">{{ course.id }}</span>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Estudiantes inscritos -->
+  <mat-card class="students-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>people</mat-icon>
+        Estudiantes Inscritos
+      </mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div *ngIf="enrolledStudents.length === 0" class="empty-state">
+        <mat-icon>people_off</mat-icon>
+        <p>No hay estudiantes inscritos en este curso.</p>
+        <button mat-raised-button color="primary" (click)="manageEnrollments()">
+          <mat-icon>add</mat-icon>
+          Inscribir Estudiantes
+        </button>
+      </div>
+
+      <div *ngIf="enrolledStudents.length > 0" class="students-list">
+        <mat-card *ngFor="let student of enrolledStudents" class="student-item">
+          <mat-card-content>
+            <div class="student-header">
+              <div class="student-info">
+                <div class="student-avatar-small">
+                  <mat-icon>person</mat-icon>
+                </div>
+                <div class="student-details">
+                  <h3>{{ student.firstName }} {{ student.lastName }}</h3>
+                  <p class="student-email">
+                    <mat-icon>email</mat-icon>
+                    {{ student.email }}
+                  </p>
+                  <p class="student-id">ID: {{ student.id }}</p>
+                </div>
+              </div>
+              <button mat-icon-button color="warn" (click)="unenrollStudent(student.id)" matTooltip="Desinscribir estudiante">
+                <mat-icon>remove_circle</mat-icon>
+              </button>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<!-- Loading state -->
+<div class="loading-container" *ngIf="loading">
+  <mat-spinner></mat-spinner>
+  <p>Cargando información del curso...</p>
+</div>
+
+<!-- Not found state -->
+<div class="not-found" *ngIf="!loading && !course">
+  <mat-icon>error_outline</mat-icon>
+  <h2>Curso no encontrado</h2>
+  <button mat-raised-button color="primary" (click)="goBack()">
+    Volver a la lista
+  </button>
+</div>

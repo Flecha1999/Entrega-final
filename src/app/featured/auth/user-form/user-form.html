@@ -1,0 +1,132 @@
+<div class="user-form-container">
+  <div class="header">
+    <h1>{{ isEditMode ? 'Editar Usuario' : 'Nuevo Usuario' }}</h1>
+  </div>
+
+  <mat-card>
+    <mat-card-content>
+      <!-- Spinner de carga -->
+      <div *ngIf="loading" class="loading-container">
+        <mat-spinner diameter="50"></mat-spinner>
+      </div>
+
+      <!-- Formulario -->
+      <form [formGroup]="userForm" (ngSubmit)="onSubmit()" *ngIf="!loading">
+        <div class="form-row">
+          <!-- Username -->
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Nombre de Usuario</mat-label>
+            <input
+              matInput
+              formControlName="username"
+              placeholder="Ej: jperez"
+              autocomplete="username"
+            />
+            <mat-icon matPrefix>person</mat-icon>
+            <mat-error *ngIf="getFieldError('username')">
+              {{ getFieldError('username') }}
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Password -->
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>{{ isEditMode ? 'Nueva Contraseña (opcional)' : 'Contraseña' }}</mat-label>
+            <input
+              matInput
+              [type]="hidePassword ? 'password' : 'text'"
+              formControlName="password"
+              [placeholder]="isEditMode ? 'Dejar vacío para no cambiar' : 'Contraseña'"
+              autocomplete="new-password"
+            />
+            <mat-icon matPrefix>lock</mat-icon>
+            <button
+              mat-icon-button
+              matSuffix
+              type="button"
+              (click)="hidePassword = !hidePassword"
+            >
+              <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+            <mat-error *ngIf="getFieldError('password')">
+              {{ getFieldError('password') }}
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <!-- Full Name -->
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Nombre Completo</mat-label>
+            <input
+              matInput
+              formControlName="fullName"
+              placeholder="Ej: Juan Pérez"
+              autocomplete="name"
+            />
+            <mat-icon matPrefix>badge</mat-icon>
+            <mat-error *ngIf="getFieldError('fullName')">
+              {{ getFieldError('fullName') }}
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Email -->
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Email</mat-label>
+            <input
+              matInput
+              type="email"
+              formControlName="email"
+              placeholder="Ej: juan@example.com"
+              autocomplete="email"
+            />
+            <mat-icon matPrefix>email</mat-icon>
+            <mat-error *ngIf="getFieldError('email')">
+              {{ getFieldError('email') }}
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <!-- Role -->
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Rol</mat-label>
+            <mat-select formControlName="role">
+              <mat-option *ngFor="let role of roles" [value]="role.value">
+                {{ role.label }}
+              </mat-option>
+            </mat-select>
+            <mat-icon matPrefix>admin_panel_settings</mat-icon>
+          </mat-form-field>
+
+          <!-- Active -->
+          <div class="checkbox-field">
+            <mat-checkbox formControlName="active">
+              Usuario Activo
+            </mat-checkbox>
+          </div>
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="form-actions">
+          <button
+            mat-raised-button
+            type="button"
+            (click)="onCancel()"
+            [disabled]="saving"
+          >
+            Cancelar
+          </button>
+          <button
+            mat-raised-button
+            color="primary"
+            type="submit"
+            [disabled]="saving"
+          >
+            <span *ngIf="!saving">{{ isEditMode ? 'Actualizar' : 'Crear' }}</span>
+            <mat-spinner *ngIf="saving" diameter="20"></mat-spinner>
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

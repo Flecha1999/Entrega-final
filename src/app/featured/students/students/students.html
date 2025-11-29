@@ -1,37 +1,108 @@
-<h2>Listado de Alumnos</h2>
+<div class="students-container">
+  <div class="header">
+    <h2>Listado de Alumnos</h2>
+    <div class="header-actions">
+      <!-- Campo de búsqueda -->
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Buscar alumno</mat-label>
+        <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Nombre, apellido o email...">
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
 
-<table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
-
-  <ng-container matColumnDef="id">
-    <th mat-header-cell *matHeaderCellDef> ID </th>
-    <td mat-cell *matCellDef="let student"> {{student.id}} </td>
-  </ng-container>
-
-  <ng-container matColumnDef="firstName">
-    <th mat-header-cell *matHeaderCellDef> Nombre </th>
-    <td mat-cell *matCellDef="let student"> {{student.firstName}} </td>
-  </ng-container>
-
-  <ng-container matColumnDef="lastName">
-    <th mat-header-cell *matHeaderCellDef> Apellido </th>
-    <td mat-cell *matCellDef="let student"> {{student.lastName}} </td>
-  </ng-container>
-
-  <ng-container matColumnDef="email">
-    <th mat-header-cell *matHeaderCellDef> Email </th>
-    <td mat-cell *matCellDef="let student"> {{student.email}} </td>
-  </ng-container>
-
-  <ng-container matColumnDef="actions">
-    <th mat-header-cell *matHeaderCellDef> Acciones </th>
-    <td mat-cell *matCellDef="let student">
-      <button mat-icon-button color="warn" (click)="deleteStudent(student.id)">
-        <mat-icon>delete</mat-icon>
+      <!-- Botón de crear solo visible para administradores -->
+      <button
+        mat-raised-button
+        color="primary"
+        (click)="createStudent()"
+        *ngIf="isAdmin()"
+      >
+        <mat-icon>add</mat-icon>
+        Nuevo Alumno
       </button>
-    </td>
-  </ng-container>
+    </div>
+  </div>
 
-  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8">
 
-</table>
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> ID </th>
+      <td mat-cell *matCellDef="let student"> {{student.id}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="firstName">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Nombre </th>
+      <td mat-cell *matCellDef="let student"> {{student.firstName}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="lastName">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Apellido </th>
+      <td mat-cell *matCellDef="let student"> {{student.lastName}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="email">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Email </th>
+      <td mat-cell *matCellDef="let student"> {{student.email}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="courses">
+      <th mat-header-cell *matHeaderCellDef> Cursos Inscritos </th>
+      <td mat-cell *matCellDef="let student">
+        <span class="course-badge" *ngIf="student.courseCount && student.courseCount > 0">
+          {{ student.courseCount }}
+        </span>
+        <span class="courses-text" [matTooltip]="student.enrolledCourses || ''">
+          {{ student.enrolledCourses }}
+        </span>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef> Acciones </th>
+      <td mat-cell *matCellDef="let student">
+        <!-- Botón de ver detalle visible para todos -->
+        <button
+          mat-icon-button
+          color="accent"
+          (click)="viewStudent(student)"
+          aria-label="Ver detalle del alumno"
+          matTooltip="Ver detalle"
+        >
+          <mat-icon>visibility</mat-icon>
+        </button>
+        <!-- Botones de editar y eliminar solo visibles para administradores -->
+        <button
+          mat-icon-button
+          color="primary"
+          (click)="editStudent(student)"
+          aria-label="Editar alumno"
+          *ngIf="isAdmin()"
+          matTooltip="Editar alumno"
+        >
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button
+          mat-icon-button
+          color="warn"
+          (click)="deleteStudent(student.id)"
+          aria-label="Eliminar alumno"
+          *ngIf="isAdmin()"
+          matTooltip="Eliminar alumno"
+        >
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+  </table>
+
+  <!-- Paginador -->
+  <mat-paginator
+    [pageSizeOptions]="[5, 10, 25, 50]"
+    [pageSize]="10"
+    showFirstLastButtons
+    aria-label="Seleccionar página de alumnos">
+  </mat-paginator>
+</div>

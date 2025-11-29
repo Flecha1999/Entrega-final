@@ -1,0 +1,148 @@
+{
+  "students": [
+    {
+      "id": 1,
+      "firstName": "John",
+      "lastName": "Doe",
+      "email": "john.doe@example.com"
+    },
+    {
+      "id": 2,
+      "firstName": "Jane",
+      "lastName": "Smith",
+      "email": "jane.smith@example.com"
+    },
+    {
+      "id": 3,
+      "firstName": "Bob",
+      "lastName": "Johnson",
+      "email": "bob.johnson@example.com"
+    },
+    {
+      "id": 4,
+      "firstName": "Alice",
+      "lastName": "Williams",
+      "email": "alice.williams@example.com"
+    },
+    {
+      "id": 5,
+      "firstName": "Charlie",
+      "lastName": "Brown",
+      "email": "charlie.brown@example.com"
+    },
+    {
+      "id": 6,
+      "firstName": "Diana",
+      "lastName": "Martinez",
+      "email": "diana.martinez@example.com"
+    },
+    {
+      "id": 7,
+      "firstName": "Matías",
+      "lastName": "Villarruel",
+      "email": "matias@example.com"
+    },
+    {
+      "id": 8,
+      "firstName": "Lucía",
+      "lastName": "Gómez",
+      "email": "lucia@example.com"
+    }
+  ],
+  "courses": [
+    {
+      "id": 1,
+      "name": "Angular Fundamentals",
+      "description": "En este curso aprenderás a construir aplicaciones web con Angular. Angular se destaca por su enfoque en la modularización, lo que permite desarrollar aplicaciones de alto nivel de manera más fácil y rápida. Además, Angular ofrece una gran cantidad de herramientas y bibliotecas que te ayudarán a crear aplicaciones robustas y escalables.",
+      "beginDate": "2024-01-01T00:00:00.000Z",
+      "endDate": "2024-06-30T00:00:00.000Z",
+      "status": "STARTED"
+    },
+    {
+      "id": 2,
+      "name": "TypeScript Advanced",
+      "description": "Domina TypeScript desde conceptos básicos hasta avanzados. Aprende tipado estático, genéricos, decoradores y las mejores prácticas para escribir código TypeScript robusto y mantenible.",
+      "beginDate": "2024-02-01T00:00:00.000Z",
+      "endDate": "2024-07-31T00:00:00.000Z",
+      "status": "STARTED"
+    },
+    {
+      "id": 3,
+      "name": "RxJS Mastery",
+      "description": "Aprende programación reactiva con RxJS. Domina operadores, observables, subjects y cómo manejar flujos de datos asíncronos en aplicaciones Angular modernas.",
+      "beginDate": "2024-03-01T00:00:00.000Z",
+      "endDate": "2024-08-31T00:00:00.000Z",
+      "status": "SCHEDULED"
+    }
+  ],
+  "enrollments": [
+    {
+      "id": 1,
+      "studentId": 1,
+      "courseId": 1,
+      "enrollmentDate": "2024-01-15T00:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "studentId": 1,
+      "courseId": 2,
+      "enrollmentDate": "2024-01-20T00:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "studentId": 2,
+      "courseId": 1,
+      "enrollmentDate": "2024-01-16T00:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "studentId": 2,
+      "courseId": 3,
+      "enrollmentDate": "2024-02-01T00:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "studentId": 3,
+      "courseId": 2,
+      "enrollmentDate": "2024-01-18T00:00:00.000Z"
+    },
+    {
+      "id": 6,
+      "studentId": 4,
+      "courseId": 1,
+      "enrollmentDate": "2024-01-17T00:00:00.000Z"
+    },
+    {
+      "id": 7,
+      "studentId": 4,
+      "courseId": 3,
+      "enrollmentDate": "2024-02-05T00:00:00.000Z"
+    },
+    {
+      "id": 8,
+      "studentId": 5,
+      "courseId": 2,
+      "enrollmentDate": "2024-01-19T00:00:00.000Z"
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "username": "admin",
+      "password": "admin123",
+      "fullName": "Administrador del Sistema",
+      "email": "admin@example.com",
+      "role": "ADMIN",
+      "active": true
+    },
+    {
+      "id": 2,
+      "username": "usuario",
+      "password": "usuario123",
+      "fullName": "Usuario Regular",
+      "email": "usuario@example.com",
+      "role": "USER",
+      "active": true
+    }
+  ]
+}

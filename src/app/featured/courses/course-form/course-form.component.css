@@ -1,0 +1,81 @@
+/* Contenedor del formulario con animación */
+.form-container {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* Título con gradiente */
+h2 {
+  margin-bottom: 32px;
+  font-size: 32px;
+  font-weight: 700;
+  text-align: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Tarjeta del formulario mejorada */
+mat-card {
+  padding: 32px;
+  border-radius: 20px !important;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1) !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+mat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Campos del formulario */
+.form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* Fila de fechas con mejor espaciado */
+.date-row {
+  display: flex;
+  gap: 24px;
+}
+
+.half-width {
+  flex: 1;
+}
+
+/* Estilo para inputs de fecha */
+input[type="date"] {
+  cursor: pointer;
+}
+
+/* Acciones del formulario mejoradas */
+mat-card-actions {
+  padding: 24px 0 0 0;
+  margin: 0;
+  gap: 12px;
+}
+
+/* Botones con espaciado */
+mat-card-actions button {
+  margin: 0 8px;
+  padding: 12px 32px !important;
+  font-size: 15px !important;
+}
+
+/* Botón cancelar */
+mat-card-actions button[type="button"] {
+  color: #666;
+}
+
+mat-card-actions button[type="button"]:hover {
+  background-color: #f5f5f5;
+}

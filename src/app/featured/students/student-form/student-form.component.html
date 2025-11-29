@@ -1,0 +1,50 @@
+<div class="form-container">
+  <h2>{{ isEditMode ? 'Editar Alumno' : 'Nuevo Alumno' }}</h2>
+
+  <form [formGroup]="studentForm" (ngSubmit)="onSubmit()">
+    <mat-card>
+      <mat-card-content>
+        <div class="form-fields">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Nombre</mat-label>
+            <input matInput formControlName="firstName" placeholder="Ej: Juan">
+            <mat-error *ngIf="studentForm.get('firstName')?.invalid">
+              {{ getErrorMessage('firstName') }}
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Apellido</mat-label>
+            <input matInput formControlName="lastName" placeholder="Ej: Pérez">
+            <mat-error *ngIf="studentForm.get('lastName')?.invalid">
+              {{ getErrorMessage('lastName') }}
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Email</mat-label>
+            <input matInput type="email" formControlName="email" placeholder="Ej: juan@example.com">
+            <mat-error *ngIf="studentForm.get('email')?.invalid">
+              {{ getErrorMessage('email') }}
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Nota informativa sobre inscripciones -->
+          <div class="info-note">
+            <mat-icon>info</mat-icon>
+            <p>Para inscribir al alumno en cursos, use el módulo de <strong>Inscripciones</strong> después de crear el alumno.</p>
+          </div>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions align="end">
+        <button mat-button type="button" (click)="onCancel()">
+          Cancelar
+        </button>
+        <button mat-raised-button color="primary" type="submit" [disabled]="studentForm.invalid">
+          {{ isEditMode ? 'Actualizar' : 'Crear' }}
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </form>
+</div>

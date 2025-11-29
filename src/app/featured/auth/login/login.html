@@ -1,0 +1,83 @@
+<mat-card class="login-card">
+  <mat-card-header>
+    <mat-card-title>Iniciar Sesión</mat-card-title>
+    <mat-card-subtitle>Sistema de Gestión de Estudiantes</mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <!-- Campo Usuario -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Usuario</mat-label>
+        <input
+          matInput
+          formControlName="username"
+          placeholder="Ingresa tu usuario"
+          autocomplete="username"
+        />
+        <mat-icon matPrefix>person</mat-icon>
+        <mat-error *ngIf="getFieldError('username')">
+          {{ getFieldError('username') }}
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Campo Contraseña -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Contraseña</mat-label>
+        <input
+          matInput
+          [type]="hidePassword ? 'password' : 'text'"
+          formControlName="password"
+          placeholder="Ingresa tu contraseña"
+          autocomplete="current-password"
+        />
+        <mat-icon matPrefix>lock</mat-icon>
+        <button
+          mat-icon-button
+          matSuffix
+          type="button"
+          (click)="hidePassword = !hidePassword"
+          [attr.aria-label]="'Ocultar contraseña'"
+        >
+          <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+        <mat-error *ngIf="getFieldError('password')">
+          {{ getFieldError('password') }}
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Mensaje de error general -->
+      <div *ngIf="errorMessage" class="error-message">
+        <mat-icon>error</mat-icon>
+        <span>{{ errorMessage }}</span>
+      </div>
+
+      <!-- Botón de login -->
+      <button
+        mat-raised-button
+        color="primary"
+        type="submit"
+        class="full-width login-button"
+        [disabled]="loading"
+      >
+        <span *ngIf="!loading">Iniciar Sesión</span>
+        <mat-spinner *ngIf="loading" diameter="20"></mat-spinner>
+      </button>
+    </form>
+
+    <!-- Información de credenciales de prueba -->
+    <mat-divider class="divider"></mat-divider>
+
+    <div class="test-credentials">
+      <p class="credentials-title">Credenciales de prueba:</p>
+      <div class="credential-item">
+        <strong>Administrador:</strong>
+        <span>usuario: <code>admin</code> / contraseña: <code>admin123</code></span>
+      </div>
+      <div class="credential-item">
+        <strong>Usuario:</strong>
+        <span>usuario: <code>usuario</code> / contraseña: <code>usuario123</code></span>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>

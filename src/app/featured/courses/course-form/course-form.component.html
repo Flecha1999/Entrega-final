@@ -1,0 +1,71 @@
+<div class="form-container">
+  <h2>{{ isEditMode ? 'Editar Curso' : 'Nuevo Curso' }}</h2>
+
+  <form [formGroup]="courseForm" (ngSubmit)="onSubmit()">
+    <mat-card>
+      <mat-card-content>
+        <div class="form-fields">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Nombre del Curso</mat-label>
+            <input matInput formControlName="name" placeholder="Ej: Angular Avanzado">
+            <mat-error *ngIf="courseForm.get('name')?.invalid">
+              {{ getErrorMessage('name') }}
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Descripción</mat-label>
+            <textarea
+              matInput
+              formControlName="description"
+              rows="4"
+              placeholder="Describe el contenido del curso">
+            </textarea>
+            <mat-error *ngIf="courseForm.get('description')?.invalid">
+              {{ getErrorMessage('description') }}
+            </mat-error>
+          </mat-form-field>
+
+          <div class="date-row">
+            <mat-form-field appearance="outline" class="half-width">
+              <mat-label>Fecha de Inicio</mat-label>
+              <input matInput type="date" formControlName="beginDate">
+              <mat-error *ngIf="courseForm.get('beginDate')?.invalid">
+                {{ getErrorMessage('beginDate') }}
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="half-width">
+              <mat-label>Fecha de Fin</mat-label>
+              <input matInput type="date" formControlName="endDate">
+              <mat-error *ngIf="courseForm.get('endDate')?.invalid">
+                {{ getErrorMessage('endDate') }}
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Estado</mat-label>
+            <mat-select formControlName="status">
+              <mat-option *ngFor="let status of courseStatuses" [value]="status">
+                {{ status }}
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="courseForm.get('status')?.invalid">
+              {{ getErrorMessage('status') }}
+            </mat-error>
+          </mat-form-field>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions align="end">
+        <button mat-button type="button" (click)="onCancel()">
+          Cancelar
+        </button>
+        <button mat-raised-button color="primary" type="submit" [disabled]="courseForm.invalid">
+          {{ isEditMode ? 'Actualizar' : 'Crear' }}
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </form>
+</div>
